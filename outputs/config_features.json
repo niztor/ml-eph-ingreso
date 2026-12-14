@@ -1,0 +1,93 @@
+{
+  "CAT_COLS": [
+    "sexo",
+    "estado_civil",
+    "cat_ocup",
+    "sector",
+    "ocup_caracter",
+    "lugar_nac",
+    "aglomerado",
+    "rama",
+    "ocup_jerarquia",
+    "aporte_jubilatorio",
+    "cobertura_salud",
+    "cant_ocupaciones"
+  ],
+  "NUM_COLS": [
+    "edad",
+    "nivel_ed",
+    "anios_escolaridad",
+    "horas",
+    "ocup_calificacion",
+    "tamano_estab"
+  ],
+  "FEATURES": [
+    "sexo",
+    "estado_civil",
+    "cat_ocup",
+    "sector",
+    "ocup_caracter",
+    "lugar_nac",
+    "aglomerado",
+    "rama",
+    "ocup_jerarquia",
+    "aporte_jubilatorio",
+    "cobertura_salud",
+    "cant_ocupaciones",
+    "edad",
+    "nivel_ed",
+    "anios_escolaridad",
+    "horas",
+    "ocup_calificacion",
+    "tamano_estab"
+  ],
+  "COLUMNAS_NO_PREDICTORAS": [
+    "CODUSU",
+    "NRO_HOGAR",
+    "COMPONENTE",
+    "ESTADO",
+    "P21",
+    "PONDIIO",
+    "REGION"
+  ],
+  "CODIGOS_NSNR": {
+    "PP3E_TOT": [
+      999
+    ],
+    "PP04C": [
+      0,
+      99
+    ],
+    "CH15": [
+      9
+    ],
+    "CH08": [
+      9
+    ],
+    "CH12": [
+      99
+    ],
+    "CH13": [
+      9
+    ],
+    "CH14": [
+      98,
+      99
+    ],
+    "PP07H": [
+      0
+    ],
+    "PP04A": [
+      9
+    ],
+    "CAT_OCUP": [
+      9
+    ],
+    "CH07": [
+      9
+    ],
+    "PP03C": [
+      0
+    ]
+  }
+}

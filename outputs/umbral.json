@@ -1,0 +1,14 @@
+{
+  "umbral": 1400000.0,
+  "percentil": 0.75,
+  "regla": "P21 >= umbral",
+  "n_registros": 12743,
+  "prop_positivos_ponderada": 0.2659356547520067,
+  "prop_positivos_sin_ponderar": 0.2245154202307149,
+  "prop_ponderada_regla_estricta": 0.24820130458257444,
+  "peso_en_el_umbral": 0.017734350169432245,
+  "calculado_con": "train",
+  "n_registros_test": 3186,
+  "prop_positivos_test_ponderada": 0.289744325528832,
+  "prop_positivos_test_sin_ponderar": 0.22347771500313873
+}

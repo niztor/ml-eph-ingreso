@@ -1,0 +1,95 @@
+# Predicción del cuartil superior de ingreso con la EPH (INDEC)
+
+Trabajo final de **Fundamentos de Aprendizaje Automático** (2026).
+
+## Objetivo
+
+Predecir si una persona ocupada tiene un ingreso de la ocupación principal en el **cuartil superior** de la
+población ocupada. Es una clasificación binaria.
+
+- **Datos:** Encuesta Permanente de Hogares (EPH) del INDEC, base individual del 2° trimestre de 2026.
+- **Población:** personas ocupadas con ingreso declarado (`ESTADO == 1` y `P21 > 0`). Son 15.929 registros.
+- **Variable objetivo:** `y = 1` si `P21` es mayor o igual al percentil 75 ponderado con `PONDIIO`, calculado
+  solo con train. El umbral es $ 1.400.000.
+- **Predictoras:** 18 variables de la persona y del puesto de trabajo: edad, educación, ocupación, rama,
+  aglomerado, horas trabajadas, entre otras. No se usan `P21` ni `PONDIIO`.
+
+El notebook sigue las cinco etapas del template de la cátedra:
+1. Elección del dataset.
+2. Tipo de datos.
+3. EDA.
+4. Propuesta de modelo.
+5. Uso previsto.
+
+Los experimentos se registran en **MLflow**, y la interfaz se expone con **ngrok** si hay token.
+
+## Resultados en test (3.186 registros)
+
+| Modelo | ROC-AUC | PR-AUC | F1 | Balanced accuracy |
+|---|---|---|---|---|
+| Random Forest (baseline) | 0,8688 | 0,6650 | 0,5726 | 0,7124 |
+| LightGBM por defecto | 0,8874 | 0,7103 | 0,6243 | 0,7487 |
+| LightGBM optimizado (Optuna, 50 trials) | 0,8920 | 0,7195 | 0,6352 | 0,7538 |
+
+## Estructura del repositorio
+
+```
+data/       Datos del INDEC y dataset reducido
+outputs/    Resultados de las ejecuciones
+scripts/    Notebook del trabajo final
+```
+
+**`data/`**
+- `usu_individual_T226.xlsx` y `usu_hogar_T226.xlsx`: bases de la EPH 2T2026.
+- `EPH_usu_2_Trim_2026_xls.zip`: el zip original del INDEC.
+- `eph_T226_reducido.csv`: las 26 columnas que usa el trabajo.
+- PDFs de diseño de registro y metodología.
+
+**`outputs/`**
+- En la raíz: resultados de las versiones preliminares (partes 1 y 2).
+- En `final/`: resultados del notebook final:
+  - `dataset_procesado.parquet`, `split_indices.json`, `umbral.json` y `config_features.json`;
+  - modelos LightGBM (`*.joblib`) y trials de Optuna;
+  - métricas (`metricas_*.json`);
+  - `mlflow/`: base de MLflow (`mlflow.db`) con 55 runs y sus artefactos.
+
+**`scripts/tp_final_eph_ingreso.ipynb`:** el notebook final, ejecutado y con salidas.
+
+## Cómo ejecutarlo
+
+1. Instalar las dependencias (Python 3.12):
+   ```
+   pip install pandas numpy "scikit-learn>=1.4" matplotlib seaborn pyarrow joblib gdown openpyxl lightgbm optuna mlflow pyngrok requests
+   ```
+2. Abrir `scripts/tp_final_eph_ingreso.ipynb` desde la carpeta `scripts/`. El notebook lee `../data` y escribe
+   en `../outputs/final`.
+3. La única celda que se edita es la de configuración. Ahí se elige la fuente de datos (local o Google Drive),
+   la semilla, la cantidad de trials y las opciones de MLflow.
+4. La ejecución completa tarda unos 10 minutos. La búsqueda con Optuna se lleva la mayor parte.
+
+En Google Colab, el notebook instala las dependencias que faltan. Para ver la interfaz de MLflow desde una URL
+pública, guardar el token de ngrok como `NGROK_TOKEN` en Colab Secrets.
+
+## Ver los runs de MLflow
+
+```
+mlflow ui --backend-store-uri sqlite:///outputs/final/mlflow/mlflow.db
+```
+
+Esto muestra los runs con sus parámetros, métricas y etiquetas. Los artefactos (figuras y modelos) quedaron
+registrados con rutas de la máquina donde se ejecutó. En otra máquina, la interfaz no los abre. Los archivos
+están igual en `outputs/final/mlflow/mlflow_artifacts/`.
+
+## Archivos no incluidos
+
+GitHub no acepta archivos de más de 100 MB. Por eso faltan:
+- `outputs/rf_baseline.joblib` y `outputs/final/rf_baseline.joblib` (Random Forest entrenado, 157 MB cada uno).
+- `model.skops` del Random Forest dentro de `outputs/final/mlflow/`. Por eso ese modelo no se puede cargar desde
+  MLflow.
+
+Se regeneran al ejecutar el notebook.
+
+## Fuente de los datos
+
+[INDEC — Bases de datos de la EPH](https://www.indec.gob.ar/Institucional/Indec/BasesDeDatos). Los microdatos
+son públicos y anónimos.
