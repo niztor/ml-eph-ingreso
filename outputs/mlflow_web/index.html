@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLflow · visor estático</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script>
+    // Errores de JS quedan registrados en el body (los usan las pruebas automáticas).
+    window.addEventListener("error", function (e) {
+      document.body && document.body.setAttribute("data-error", String(e.message || e));
+    });
+    window.addEventListener("unhandledrejection", function (e) {
+      document.body && document.body.setAttribute("data-error", String(e.reason || e));
+    });
+  </script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#/"><span class="logo">ml<b>flow</b></span><span class="sub">visor estático</span></a>
+    <span class="aviso-ro">Solo lectura · generado desde mlflow.db</span>
+  </header>
+  <div class="cuerpo">
+    <nav id="lateral" class="lateral"></nav>
+    <main id="app" class="contenido"><p class="vacio">Cargando…</p></main>
+  </div>
+  <script src="datos.js"></script>
+  <script src="vendor/plotly.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

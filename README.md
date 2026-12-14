@@ -54,6 +54,7 @@ scripts/    Notebook del trabajo final
   - modelos LightGBM (`*.joblib`) y trials de Optuna;
   - métricas (`metricas_*.json`);
   - `mlflow/`: base de MLflow (`mlflow.db`) con 55 runs y sus artefactos.
+- En `mlflow_web/`: visor web estático de los runs de MLflow (ver más abajo).
 
 **`scripts/tp_final_eph_v1.ipynb`:** el notebook final, ejecutado y con salidas.
 
@@ -74,6 +75,23 @@ Excel de este repositorio, sin subir archivos ni montar Drive. Para ver la inter
 pública, guardar el token de ngrok como `NGROK_TOKEN` en Colab Secrets.
 
 ## Ver los runs de MLflow
+
+### Visor web (sin instalar nada)
+
+**https://niztor.github.io/ml-eph-ingreso/outputs/mlflow_web/**
+
+Es una copia estática, de solo lectura, de todo lo que se registró en MLflow: experimentos, los 55 runs (con los
+50 trials de Optuna anidados), parámetros, métricas, tags, los 3 modelos y los artefactos (figuras, CSV, JSON y
+archivos del modelo). Imita la interfaz de MLflow:
+- tabla de runs con columnas a elegir, orden y filtro con la sintaxis de MLflow
+  (por ejemplo `metrics.test_roc_auc > 0.88`);
+- gráficos por métrica;
+- detalle de cada run con explorador de artefactos;
+- comparación de runs con coordenadas paralelas, dispersión y tabla de diferencias.
+
+El sitio está en `outputs/mlflow_web/`. También se puede abrir sin conexión, con doble clic en `index.html`.
+
+### Interfaz de MLflow (local)
 
 ```
 mlflow ui --backend-store-uri sqlite:///outputs/final/mlflow/mlflow.db
