@@ -43,7 +43,9 @@ scripts/    Notebook del trabajo final
 - `usu_individual_T226.xlsx` y `usu_hogar_T226.xlsx`: bases de la EPH 2T2026.
 - `EPH_usu_2_Trim_2026_xls.zip`: el zip original del INDEC.
 - `eph_T226_reducido.csv`: las 26 columnas que usa el trabajo.
-- PDFs de diseño de registro y metodología.
+- PDFs del INDEC: diseño de registro, notas metodológicas y clasificadores de ocupaciones (CNO-2001) y de
+  actividades (CAES-Mercosur 1.0).
+- `informe_workflow_notebook.pdf`: resumen del workflow del notebook, parte por parte.
 
 **`outputs/`**
 - En la raíz: resultados de las versiones preliminares (partes 1 y 2).
@@ -53,7 +55,7 @@ scripts/    Notebook del trabajo final
   - métricas (`metricas_*.json`);
   - `mlflow/`: base de MLflow (`mlflow.db`) con 55 runs y sus artefactos.
 
-**`scripts/tp_final_eph_ingreso.ipynb`:** el notebook final, ejecutado y con salidas.
+**`scripts/tp_final_eph_v1.ipynb`:** el notebook final, ejecutado y con salidas.
 
 ## Cómo ejecutarlo
 
@@ -61,13 +63,14 @@ scripts/    Notebook del trabajo final
    ```
    pip install pandas numpy "scikit-learn>=1.4" matplotlib seaborn pyarrow joblib gdown openpyxl lightgbm optuna mlflow pyngrok requests
    ```
-2. Abrir `scripts/tp_final_eph_ingreso.ipynb` desde la carpeta `scripts/`. El notebook lee `../data` y escribe
+2. Abrir `scripts/tp_final_eph_v1.ipynb` desde la carpeta `scripts/`. El notebook lee `../data` y escribe
    en `../outputs/final`.
-3. La única celda que se edita es la de configuración. Ahí se elige la fuente de datos (local o Google Drive),
+3. La única celda que se edita es la de configuración. Ahí se elige la fuente de datos (local, Google Drive o GitHub),
    la semilla, la cantidad de trials y las opciones de MLflow.
 4. La ejecución completa tarda unos 10 minutos. La búsqueda con Optuna se lleva la mayor parte.
 
-En Google Colab, el notebook instala las dependencias que faltan. Para ver la interfaz de MLflow desde una URL
+En Google Colab, el notebook instala las dependencias que faltan. Con `DATA_SOURCE = "github"` descarga el
+Excel de este repositorio, sin subir archivos ni montar Drive. Para ver la interfaz de MLflow desde una URL
 pública, guardar el token de ngrok como `NGROK_TOKEN` en Colab Secrets.
 
 ## Ver los runs de MLflow
