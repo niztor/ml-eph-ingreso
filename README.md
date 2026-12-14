@@ -31,6 +31,9 @@ Los experimentos se registran en **MLflow**, y la interfaz se expone con **ngrok
 | LightGBM por defecto | 0,8874 | 0,7103 | 0,6243 | 0,7487 |
 | LightGBM optimizado (Optuna, 50 trials) | 0,8920 | 0,7195 | 0,6352 | 0,7538 |
 
+Todos los runs, métricas y artefactos se pueden consultar en el
+[visor web de MLflow](https://niztor.github.io/ml-eph-ingreso/outputs/mlflow_web/).
+
 ## Estructura del repositorio
 
 ```
@@ -78,7 +81,7 @@ pública, guardar el token de ngrok como `NGROK_TOKEN` en Colab Secrets.
 
 ### Visor web (sin instalar nada)
 
-**https://niztor.github.io/ml-eph-ingreso/outputs/mlflow_web/**
+**[Abrir el visor web de MLflow](https://niztor.github.io/ml-eph-ingreso/outputs/mlflow_web/)**
 
 Es una copia estática, de solo lectura, de todo lo que se registró en MLflow: experimentos, los 55 runs (con los
 50 trials de Optuna anidados), parámetros, métricas, tags, los 3 modelos y los artefactos (figuras, CSV, JSON y
