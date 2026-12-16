@@ -21,6 +21,16 @@ El notebook sigue las cinco etapas del template de la cátedra:
 4. Propuesta de modelo.
 5. Uso previsto.
 
+La **versión 2** agrega una **Etapa 6 — Revisión y mejoras**, que responde a las observaciones de la
+devolución:
+- 6.1: si la mejora de la optimización justifica su costo de cómputo (tiempos, bootstrap pareado sobre test
+  y convergencia de Optuna);
+- 6.2: partición por individuo contra partición por hogar (`StratifiedGroupKFold`), con 11 semillas;
+- 6.3: alcance de la generalización y pasos necesarios para confirmarla;
+- 6.4: elección del umbral de clasificación (Youden, prevalencia, F1 máximo) según el costo de los errores.
+
+Los textos de la versión 1 que cambiaron quedan tachados, con la nueva redacción a continuación.
+
 Los experimentos se registran en **MLflow**, y la interfaz se expone con **ngrok** si hay token.
 
 ## Resultados en test (3.186 registros)
@@ -30,6 +40,13 @@ Los experimentos se registran en **MLflow**, y la interfaz se expone con **ngrok
 | Random Forest (baseline) | 0,8688 | 0,6650 | 0,5726 | 0,7124 |
 | LightGBM por defecto | 0,8874 | 0,7103 | 0,6243 | 0,7487 |
 | LightGBM optimizado (Optuna, 50 trials) | 0,8920 | 0,7195 | 0,6352 | 0,7538 |
+
+Resultados de la Etapa 6 (versión 2):
+- La mejora del optimizado en ROC-AUC (+0,0046) es chica pero consistente: intervalo del 95 % del bootstrap
+  pareado [0,0016; 0,0078]. La mejora en F1 con el umbral 0,5 no se distingue del azar.
+- La partición por hogar baja el ROC-AUC en test unas 2 a 3 milésimas, menos que la variación entre semillas.
+- Con el umbral de Youden (elegido con train), el recall del optimizado sube de 57,6 % a 85,3 % y la precisión
+  baja de 70,8 % a 50,8 %.
 
 Todos los runs, métricas y artefactos se pueden consultar en el
 [visor web de MLflow](https://niztor.github.io/ml-eph-ingreso/outputs/mlflow_web/).
@@ -56,10 +73,12 @@ scripts/    Notebook del trabajo final
   - `dataset_procesado.parquet`, `split_indices.json`, `umbral.json` y `config_features.json`;
   - modelos LightGBM (`*.joblib`) y trials de Optuna;
   - métricas (`metricas_*.json`);
-  - `mlflow/`: base de MLflow (`mlflow.db`) con 55 runs y sus artefactos.
+  - `mlflow/`: base de MLflow (`mlflow.db`) con los 58 runs de la versión 2 y sus artefactos.
 - En `mlflow_web/`: visor web estático de los runs de MLflow (ver más abajo).
 
-**`scripts/tp_final_eph_v1.ipynb`:** el notebook final, ejecutado y con salidas.
+**`scripts/`:**
+- `tp_final_eph_v2.ipynb`: el notebook final revisado (versión 2, con la Etapa 6), ejecutado y con salidas.
+- `tp_final_eph_v1.ipynb`: la versión 1, tal como se entregó.
 
 ## Cómo ejecutarlo
 
@@ -67,11 +86,12 @@ scripts/    Notebook del trabajo final
    ```
    pip install pandas numpy "scikit-learn>=1.4" matplotlib seaborn pyarrow joblib gdown openpyxl lightgbm optuna mlflow pyngrok requests
    ```
-2. Abrir `scripts/tp_final_eph_v1.ipynb` desde la carpeta `scripts/`. El notebook lee `../data` y escribe
+2. Abrir `scripts/tp_final_eph_v2.ipynb` desde la carpeta `scripts/`. El notebook lee `../data` y escribe
    en `../outputs/final`.
 3. La única celda que se edita es la de configuración. Ahí se elige la fuente de datos (local, Google Drive o GitHub),
    la semilla, la cantidad de trials y las opciones de MLflow.
-4. La ejecución completa tarda unos 10 minutos. La búsqueda con Optuna se lleva la mayor parte.
+4. La ejecución completa tarda unos 20 minutos. La búsqueda con Optuna y la comparación de particiones de la
+   sección 6.2 se llevan la mayor parte.
 
 En Google Colab, el notebook instala las dependencias que faltan. Con `DATA_SOURCE = "github"` descarga el
 Excel de este repositorio, sin subir archivos ni montar Drive. Para ver la interfaz de MLflow desde una URL
@@ -83,8 +103,8 @@ pública, guardar el token de ngrok como `NGROK_TOKEN` en Colab Secrets.
 
 **[Abrir el visor web de MLflow](https://niztor.github.io/ml-eph-ingreso/outputs/mlflow_web/)**
 
-Es una copia estática, de solo lectura, de todo lo que se registró en MLflow: experimentos, los 55 runs (con los
-50 trials de Optuna anidados), parámetros, métricas, tags, los 3 modelos y los artefactos (figuras, CSV, JSON y
+Es una copia estática, de solo lectura, de todo lo que se registró en MLflow: experimentos, los 58 runs de la versión 2 (con
+los 50 trials de Optuna anidados y los runs de la Etapa 6), parámetros, métricas, tags, los 3 modelos y los artefactos (figuras, CSV, JSON y
 archivos del modelo). Imita la interfaz de MLflow:
 - tabla de runs con columnas a elegir, orden y filtro con la sintaxis de MLflow
   (por ejemplo `metrics.test_roc_auc > 0.88`);

@@ -105,12 +105,12 @@
     }
   },
   "tiempos_segundos": {
-    "cv_default": 2.3415215997956693,
-    "optuna": 459.4894976001233,
-    "cv_optimizado": 9.761807499919087,
-    "fit_default": 0.2787592997774482,
-    "fit_optimizado": 1.3924644999206066,
-    "permutation_importance": 10.591172700282186
+    "cv_default": 2.4797636000439525,
+    "optuna": 401.36679069977254,
+    "cv_optimizado": 8.97565869987011,
+    "fit_default": 0.2743671000935137,
+    "fit_optimizado": 1.5778183001093566,
+    "permutation_importance": 10.526228900067508
   },
   "n_train": 12743,
   "n_test": 3186
